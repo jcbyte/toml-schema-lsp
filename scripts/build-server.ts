@@ -10,7 +10,8 @@ function build() {
 	const isWindows = process.platform === "win32";
 	const binName = isWindows ? "toml_schema_extension_server.exe" : "toml_schema_extension_server";
 
-	const srcPath = path.join(__dirname, "..", "target", "release", binName);
+	const cargoTarget = process.env.CARGO_BUILD_TARGET;
+	const srcPath = path.join(__dirname, "..", "target", cargoTarget ?? "", "release", binName);
 	const distDir = path.join(__dirname, "..", "server");
 	const distPath = path.join(distDir, binName);
 
