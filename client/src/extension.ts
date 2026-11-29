@@ -5,7 +5,7 @@ import { LanguageClient, LanguageClientOptions, ServerOptions } from "vscode-lan
 
 let client: LanguageClient;
 
-export function activate(context: ExtensionContext) {
+export async function activate(context: ExtensionContext): Promise<void> {
 	let serverOptions: ServerOptions;
 
 	if (context.extensionMode == ExtensionMode.Development) {
@@ -45,7 +45,7 @@ export function activate(context: ExtensionContext) {
 
 	client = new LanguageClient("tomlSchemaLsp", "TOML Schema Language Server", serverOptions, clientOptions);
 	// Starting the client will also start the Rust binary (in prod)
-	client.start();
+	await client.start();
 }
 
 export function deactivate(): Thenable<void> | undefined {

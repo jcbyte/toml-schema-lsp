@@ -68,6 +68,8 @@ To package the VS Code extension into a `.vsix` bundle:
 npx @vscode/vsce package
 ```
 
+Release packages are built for Windows, Linux, and macOS on x64 and ARM64.
+
 ## Licence
 
 [Apache License 2.0](LICENSE)
